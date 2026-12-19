@@ -1,0 +1,27 @@
+{
+  "buildFiles": [
+    "D:\\dev\\DLSBot\\app\\src\\main\\cpp\\CMakeLists.txt"
+  ],
+  "cleanCommandsComponents": [
+    [
+      "C:\\Users\\ADMIN\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+      "-C",
+      "D:\\dev\\DLSBot\\app\\.cxx\\Debug\\233w2r6p\\x86",
+      "clean"
+    ]
+  ],
+  "buildTargetsCommandComponents": [
+    "C:\\Users\\ADMIN\\AppData\\Local\\Android\\Sdk\\cmake\\3.22.1\\bin\\ninja.exe",
+    "-C",
+    "D:\\dev\\DLSBot\\app\\.cxx\\Debug\\233w2r6p\\x86",
+    "{LIST_OF_TARGETS_TO_BUILD}"
+  ],
+  "libraries": {
+    "mtinject::@6890427a1f51a3e7e1df": {
+      "artifactName": "mtinject",
+      "abi": "x86",
+      "output": "D:\\dev\\DLSBot\\app\\build\\intermediates\\cxx\\Debug\\233w2r6p\\obj\\x86\\libmtinject.so",
+      "runtimeFiles": []
+    }
+  }
+}

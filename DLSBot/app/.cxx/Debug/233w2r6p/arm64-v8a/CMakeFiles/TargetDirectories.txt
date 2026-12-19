@@ -1,0 +1,3 @@
+D:/dev/DLSBot/app/.cxx/Debug/233w2r6p/arm64-v8a/CMakeFiles/mtinject.dir
+D:/dev/DLSBot/app/.cxx/Debug/233w2r6p/arm64-v8a/CMakeFiles/edit_cache.dir
+D:/dev/DLSBot/app/.cxx/Debug/233w2r6p/arm64-v8a/CMakeFiles/rebuild_cache.dir

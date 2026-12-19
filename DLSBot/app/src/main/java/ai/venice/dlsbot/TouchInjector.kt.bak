@@ -1,0 +1,75 @@
+package ai.venice.dlsbot
+
+import android.content.Context
+import android.util.Log
+import java.io.BufferedReader
+import java.io.File
+import java.io.OutputStreamWriter
+import java.util.concurrent.Executors
+import java.util.concurrent.TimeUnit
+
+class TouchInjector(private val ctx: Context) {
+
+    private var proc: Process? = null
+    private var out: OutputStreamWriter? = null
+    private val lock = Any()
+    private var stickHeld = false
+    @Volatile var ready = false; private set
+
+    fun start(): Boolean {
+        if (ready) return true
+        val local = File(ctx.applicationInfo.nativeLibraryDir, "libmtinject.so")
+        if (!local.exists()) { Log.e(TAG, "thiếu libmtinject.so"); return false }
+        val remote = "/data/local/tmp/mtinject"
+        // một lần su duy nhất: copy + chmod + exec
+        val cmd = "cp '${local.absolutePath}' $remote; chmod 755 $remote; exec $remote ${Config.W} ${Config.H}"
+        val p = try { ProcessBuilder("su", "-c", cmd).redirectErrorStream(true).start() }
+        catch (e: Exception) { Log.e(TAG, "spawn su", e); return false }
+
+        proc = p
+        out = OutputStreamWriter(p.outputStream)
+        val first = readLine(p.inputStream.bufferedReader(), 9000)
+        ready = first?.startsWith("ready") == true
+        if (!ready) Log.e(TAG, "injector: $first")
+        return ready
+    }
+
+    fun selfTest(): String {
+        if (!ready) return "injector chưa chạy"
+        val n = RootShell.exec("grep -c venice-touch /proc/bus/input/devices", 4000)?.trim()?.toIntOrNull() ?: 0
+        tap(480f, 270f)
+        return if (n > 0) "OK: uinput venice-touch" else "uinput KHÔNG tạo được"
+    }
+
+    private fun readLine(br: BufferedReader, ms: Long): String? {
+        val ex = Executors.newSingleThreadExecutor()
+        val f = ex.submit<String?> { br.readLine() }
+        return try { f.get(ms, TimeUnit.MILLISECONDS) } catch (e: Exception) { null } finally { ex.shutdownNow() }
+    }
+
+    private fun send(s: String) {
+        val o = out ?: return
+        synchronized(lock) { runCatching { o.write(s); o.write("\n"); o.flush() }.onFailure { ready = false } }
+    }
+
+    fun down(x: Float, y: Float) = send("d ${x.toInt()} ${y.toInt()}")
+    fun move(x: Float, y: Float) = send("m ${x.toInt()} ${y.toInt()}")
+    fun up() { if (stickHeld) { send("u"); stickHeld = false } else send("u") }
+    fun tap(x: Float, y: Float) = send("t ${x.toInt()} ${y.toInt()}")
+    fun tapA() = tap(Config.BTN_A_X.toFloat(), Config.BTN_A_Y.toFloat())
+    fun tapB() = tap(Config.BTN_B_X.toFloat(), Config.BTN_B_Y.toFloat())
+    fun tapC() = tap(Config.BTN_C_X.toFloat(), Config.BTN_C_Y.toFloat())
+
+    fun stick(dir: Vec) {
+        val n = dir.norm()
+        if (n.len < 0.01f) { up(); return }
+        val x = Config.STICK_X + n.x * Config.STICK_R
+        val y = Config.STICK_Y + n.y * Config.STICK_R
+        if (stickHeld) move(x, y)
+        else { down(Config.STICK_X.toFloat(), Config.STICK_Y.toFloat()); move(x, y); stickHeld = true }
+    }
+
+    fun stop() { runCatching { send("q"); out?.close(); proc?.destroy() }; out = null; proc = null; ready = false; stickHeld = false }
+
+    companion object { private const val TAG = "TouchInjector" }
+}

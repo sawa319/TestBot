@@ -1,0 +1,170 @@
+package ai.venice.dlsbot
+
+import android.app.*
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
+import android.hardware.display.VirtualDisplay
+import android.media.ImageReader
+import android.media.projection.MediaProjection
+import android.media.projection.MediaProjectionManager
+import android.os.*
+import android.util.Log
+import android.view.Gravity
+import android.view.WindowManager
+import androidx.core.app.NotificationCompat
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import org.opencv.android.OpenCVLoader
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+
+class CaptureService : Service() {
+
+    private var mp: MediaProjection? = null
+    private var vd: VirtualDisplay? = null
+    private var reader: ImageReader? = null
+    private lateinit var wm: WindowManager
+    private var overlay: OverlayView? = null
+
+    private val injector by lazy { TouchInjector(this) }
+    private val vision = Vision()
+    private val fsm = Fsm(injector)
+    private val worker = Executors.newSingleThreadExecutor()
+    private val busy = AtomicBoolean(false)
+    private val loop = Handler(Looper.getMainLooper())
+
+    private var running = false
+    private var lastOcr = 0L
+    private var scoreText = "0-0"
+    private var timerText = "00:00"
+
+    override fun onBind(i: Intent?) = null
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == ACTION_STOP) { shutdown(); return START_NOT_STICKY }
+        if (running) return START_STICKY
+        startForegroundSafe()
+
+        if (!OpenCVLoader.initLocal()) { Log.e(TAG, "OpenCV fail"); }
+        if (!injector.start()) { toast("Root/uinput không khả dụng"); }
+
+        val code = intent?.getIntExtra(EXTRA_CODE, 0) ?: 0
+        @Suppress("DEPRECATION")
+        val data: Intent? = intent?.getParcelableExtra(EXTRA_DATA)
+        val mpm = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        mp = mpm.getMediaProjection(code, data) ?: run { shutdown(); return START_NOT_STICKY }
+
+        reader = ImageReader.newInstance(Config.W, Config.H, PixelFormat.RGBA_8888, 2)
+        vd = mp!!.createVirtualDisplay(
+            "dlsbot", Config.W, Config.H, 160,
+            DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
+            reader!!.surface, null, loop
+        )
+        reader!!.setOnImageAvailableListener({ r -> onFrame(r) }, loop)
+
+        showOverlay()
+        running = true
+        return START_STICKY
+    }
+
+    private fun onFrame(r: ImageReader) {
+        val img = r.acquireLatestImage() ?: return
+        try {
+            if (!busy.compareAndSet(false, true)) return
+            val bmp = img.toBitmap()
+            worker.execute {
+                try {
+                    val f = vision.process(bmp)
+                    fsm.tick(f)
+                    maybeOcr(bmp)
+                    overlay?.set(
+                        "DLS Bot  ${if (injector.ready) "INJ" else "NO-INJ"}\n" +
+                        "$scoreText  $timerText\n" +
+                        fsm.debug + "\n" + f.debugg
+                    )
+                } catch (e: Exception) {
+                    Log.e(TAG, "pipe", e)
+                } finally { busy.set(false) }
+            }
+        } finally { img.close() }
+    }
+
+    private fun ImageReader.toBitmapOf(): Bitmap = throw UnsupportedOperationException()
+
+    private fun android.media.Image.toBitmap(): Bitmap {
+        val plane = planes[0]
+        val rowPx = plane.rowStride / plane.pixelStride
+        val bmp = Bitmap.createBitmap(rowPx, height, Bitmap.Config.ARGB_8888)
+        bmp.copyPixelsFromBuffer(plane.buffer)
+        return if (rowPx == width) bmp else Bitmap.createBitmap(bmp, 0, 0, width, height)
+    }
+
+    private fun maybeOcr(bmp: Bitmap) {
+        val now = System.currentTimeMillis()
+        if (now - lastOcr < Config.OCR_MS) return
+        lastOcr = now
+        val crop = Bitmap.createBitmap(bmp, Config.SCORE_L, Config.SCORE_T, Config.SCORE_W + 190, Config.SCORE_H)
+        TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+            .process(InputImage.fromBitmap(crop, 0))
+            .addOnSuccessListener { t ->
+                val raw = t.text.replace("\n", " ")
+                Regex("""(\d)\s*[-–]\s*(\d)""").find(raw)?.let { scoreText = "${it.groupValues[1]}-${it.groupValues[2]}" }
+                Regex("""(\d{1,2}):(\d{2})""").find(raw)?.let { timerText = "${it.groupValues[1].padStart(2,'0')}:${it.groupValues[2]}" }
+            }
+    }
+
+    private fun showOverlay() {
+        wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        val v = OverlayView(this)
+        val lp = WindowManager.LayoutParams(
+            340, WindowManager.LayoutParams.WRAP_CONTENT,
+            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+            PixelFormat.TRANSLUCENT
+        ).apply { gravity = Gravity.TOP or Gravity.START; x = 8; y = 150 }
+        try { wm.addView(v, lp); overlay = v } catch (e: Exception) { Log.e(TAG, "overlay", e) }
+    }
+
+    private fun startForegroundSafe() {
+        val ch = NotificationChannel(CH, "DLS Bot", NotificationManager.IMPORTANCE_LOW)
+        (getSystemService(NOTIFICATION_SERVICE) as NotificationManager).createNotificationChannel(ch)
+        val n = NotificationCompat.Builder(this, CH)
+            .setContentTitle("DLS Bot đang chạy")
+            .setSmallIcon(android.R.drawable.ic_menu_camera)
+            .setOngoing(true).build()
+        startForeground(NID, n)
+    }
+
+    private fun toast(s: String) = Handler(Looper.getMainLooper()).post {
+        android.widget.Toast.makeText(this, s, android.widget.Toast.LENGTH_SHORT).show()
+    }
+
+    private fun shutdown() {
+        running = false
+        fsm.reset(); injector.stop()
+        overlay?.let { try { wm.removeView(it) } catch (_: Exception) {} }
+        overlay = null
+        vd?.release(); vd = null
+        reader?.close(); reader = null
+        mp?.stop(); mp = null
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    override fun onDestroy() { shutdown(); super.onDestroy() }
+
+    companion object {
+        private const val TAG = "CaptureService"
+        private const val CH = "dlsbot"
+        private const val NID = 42
+        const val ACTION_STOP = "ai.venice.dlsbot.STOP"
+        const val EXTRA_CODE = "code"
+        const val EXTRA_DATA = "data"
+    }
+}

@@ -1,0 +1,6 @@
+# ninja log v5
+0	94	8193929217810397	CMakeFiles/mtinject.dir/mtinject.c.o	9b319b46df29038b
+95	182	8193929218685400	D:/dev/DLSBot/app/build/intermediates/cxx/Debug/233w2r6p/obj/arm64-v8a/libmtinject.so	8e7d18bf4bc0c332
+0	8	0	clean	df93c43fc92e2a48
+2	92	8193954522545540	CMakeFiles/mtinject.dir/mtinject.c.o	9b319b46df29038b
+92	181	8193954523495075	D:/dev/DLSBot/app/build/intermediates/cxx/Debug/233w2r6p/obj/arm64-v8a/libmtinject.so	8e7d18bf4bc0c332

@@ -1,0 +1,2 @@
+ninja: Entering directory `D:\dev\DLSBot\app\.cxx\Debug\233w2r6p\x86'
+ninja: no work to do.
