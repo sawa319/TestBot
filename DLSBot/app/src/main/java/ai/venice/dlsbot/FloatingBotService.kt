@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.graphics.Color
@@ -20,25 +21,31 @@ import androidx.core.app.ServiceCompat
 import kotlin.math.abs
 
 /**
- * Điều khiển bật/tắt bot. Hãy gọi code thật của bạn vào start()/stop().
+ * Trạng thái + điều khiển bot cho nút nổi.
+ * - Đang chạy  -> gửi ACTION_STOP tới CaptureService
+ * - Đang tắt   -> mở MainActivity và tự chạy startBot() (cần Activity để hiện hộp thoại quay màn hình)
  */
 object BotController {
-    var isRunning = false
+    @Volatile var isRunning = false
         private set
+    var onChange: (() -> Unit)? = null
 
-    fun toggle(): Boolean {
-        if (isRunning) stop() else start()
-        return isRunning
+    fun setRunning(v: Boolean) {
+        isRunning = v
+        onChange?.invoke()   // gọi từ main thread
     }
 
-    private fun start() {
-        isRunning = true
-        // TODO: khởi động bot của bạn ở đây
-    }
-
-    private fun stop() {
-        isRunning = false
-        // TODO: dừng bot của bạn ở đây
+    fun toggle(ctx: Context) {
+        if (isRunning) {
+            ctx.startService(Intent(ctx, CaptureService::class.java).setAction(CaptureService.ACTION_STOP))
+            setRunning(false)
+        } else {
+            ctx.startActivity(
+                Intent(ctx, MainActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                    .putExtra(MainActivity.EXTRA_AUTO_START, true)
+            )
+        }
     }
 }
 
@@ -55,6 +62,7 @@ class FloatingBotService : Service() {
         startAsForeground()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         createFloatingIcon()
+        BotController.onChange = { refreshIcon() }
     }
 
     private fun createFloatingIcon() {
@@ -126,8 +134,7 @@ class FloatingBotService : Service() {
                 }
                 MotionEvent.ACTION_UP -> {
                     if (!moved) {
-                        BotController.toggle()
-                        refreshIcon()
+                        BotController.toggle(this@FloatingBotService)
                         v.performClick()
                     }
                 }
@@ -157,6 +164,7 @@ class FloatingBotService : Service() {
 
     override fun onDestroy() {
         super.onDestroy()
+        BotController.onChange = null
         if (::iconView.isInitialized) windowManager.removeView(iconView)
     }
 }

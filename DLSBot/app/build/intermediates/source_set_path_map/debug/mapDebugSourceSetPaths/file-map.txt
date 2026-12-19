@@ -20,10 +20,10 @@ ai.venice.dlsbot.app-appcompat-resources-1.7.0-18 C:\Users\ADMIN\.gradle\caches\
 ai.venice.dlsbot.app-play-services-basement-18.1.0-19 C:\Users\ADMIN\.gradle\caches\transforms-4\eaf08362a8f143d98b2c1d1b5fb195ee\transformed\play-services-basement-18.1.0\res
 ai.venice.dlsbot.app-core-ktx-1.13.1-20 C:\Users\ADMIN\.gradle\caches\transforms-4\ee0481a11330c26fe06a00831ef0481b\transformed\core-ktx-1.13.1\res
 ai.venice.dlsbot.app-lifecycle-runtime-2.6.2-21 C:\Users\ADMIN\.gradle\caches\transforms-4\f0d9cfbdb784c10d6a0f1a5315cd19fe\transformed\lifecycle-runtime-2.6.2\res
-ai.venice.dlsbot.app-pngs-22 D:\dev\DLSBot\app\build\generated\res\pngs\debug
-ai.venice.dlsbot.app-resValues-23 D:\dev\DLSBot\app\build\generated\res\resValues\debug
-ai.venice.dlsbot.app-packageDebugResources-24 D:\dev\DLSBot\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-ai.venice.dlsbot.app-packageDebugResources-25 D:\dev\DLSBot\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-ai.venice.dlsbot.app-debug-26 D:\dev\DLSBot\app\build\intermediates\merged_res\debug\mergeDebugResources
-ai.venice.dlsbot.app-debug-27 D:\dev\DLSBot\app\src\debug\res
-ai.venice.dlsbot.app-main-28 D:\dev\DLSBot\app\src\main\res
+ai.venice.dlsbot.app-pngs-22 D:\dev\TestBot\DLSBot\app\build\generated\res\pngs\debug
+ai.venice.dlsbot.app-resValues-23 D:\dev\TestBot\DLSBot\app\build\generated\res\resValues\debug
+ai.venice.dlsbot.app-packageDebugResources-24 D:\dev\TestBot\DLSBot\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+ai.venice.dlsbot.app-packageDebugResources-25 D:\dev\TestBot\DLSBot\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+ai.venice.dlsbot.app-debug-26 D:\dev\TestBot\DLSBot\app\build\intermediates\merged_res\debug\mergeDebugResources
+ai.venice.dlsbot.app-debug-27 D:\dev\TestBot\DLSBot\app\src\debug\res
+ai.venice.dlsbot.app-main-28 D:\dev\TestBot\DLSBot\app\src\main\res

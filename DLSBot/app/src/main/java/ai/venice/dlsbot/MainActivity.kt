@@ -13,37 +13,6 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 
-// Thêm vào MainActivity (hoặc nơi bạn muốn bật biểu tượng nổi)
-
-import android.content.Intent
-import android.net.Uri
-import android.provider.Settings
-import androidx.activity.result.contract.ActivityResultContracts
-
-private val overlayPermissionLauncher =
-    registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
-        if (Settings.canDrawOverlays(this)) startFloatingIcon()
-    }
-
-private fun showFloatingIcon() {
-    if (Settings.canDrawOverlays(this)) {
-        startFloatingIcon()
-    } else {
-        // Mở màn hình cấp quyền "Hiển thị trên các ứng dụng khác"
-        overlayPermissionLauncher.launch(
-            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
-        )
-    }
-}
-
-private fun startFloatingIcon() {
-    startForegroundService(Intent(this, FloatingBotService::class.java))
-}
-
-// Gọi showFloatingIcon() trong onCreate() hoặc khi bấm một nút.
-// Để tắt biểu tượng: stopService(Intent(this, FloatingBotService::class.java))
-
-
 class MainActivity : AppCompatActivity() {
 
     private val REQ_CAP = 1001
@@ -66,19 +35,43 @@ class MainActivity : AppCompatActivity() {
         val bStart = btn("4. BẮT ĐẦU BOT") { startBot() }
         val bStop = btn("DỪNG") {
             startService(Intent(this, CaptureService::class.java).setAction(CaptureService.ACTION_STOP))
+            BotController.setRunning(false)
             status.text = "đã dừng"
         }
-		val bDebug = btn("DEBUG VẼ BLOB") {
-			Flags.debugDraw = !Flags.debugDraw
-			status.text = if (Flags.debugDraw) "debug: BẬT" else "debug: TẮT"
-		}
-		val bSnap = btn("CHỤP SNAPSHOT") { Flags.wantSnapshot = true; status.text = "đã yêu cầu snapshot" }
+        val bDebug = btn("DEBUG VẼ BLOB") {
+            Flags.debugDraw = !Flags.debugDraw
+            status.text = if (Flags.debugDraw) "debug: BẬT" else "debug: TẮT"
+        }
+        val bSnap = btn("CHỤP SNAPSHOT") { Flags.wantSnapshot = true; status.text = "đã yêu cầu snapshot" }
         listOf(title, bOverlay, bRoot, bTest, bStart, bStop, bDebug, bSnap, status).forEach { root.addView(it) }
         setContentView(root)
 
         if (Build.VERSION.SDK_INT >= 33)
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7)
         checkRoot()
+        handleAutoStart(intent)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Có quyền overlay thì hiện biểu tượng nổi (gọi nhiều lần vẫn an toàn)
+        if (Settings.canDrawOverlays(this)) {
+            startForegroundService(Intent(this, FloatingBotService::class.java))
+        }
+    }
+
+    // Khi nút nổi mở lại Activity đang có sẵn
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleAutoStart(intent)
+    }
+
+    private fun handleAutoStart(i: Intent?) {
+        if (i?.getBooleanExtra(EXTRA_AUTO_START, false) == true) {
+            i.removeExtra(EXTRA_AUTO_START)
+            startBot()
+        }
     }
 
     private fun checkRoot() {
@@ -89,14 +82,14 @@ class MainActivity : AppCompatActivity() {
         }.start()
     }
 
-	private fun testTouch() {
-		status.text = "đang test injector…"
-		Thread {
-			val r = injector.start()
-			val msg = if (r == "OK") injector.selfTest() else r
-			runOnUiThread { status.text = msg }
-		}.start()
-	}
+    private fun testTouch() {
+        status.text = "đang test injector…"
+        Thread {
+            val r = injector.start()
+            val msg = if (r == "OK") injector.selfTest() else r
+            runOnUiThread { status.text = msg }
+        }.start()
+    }
 
     private fun startBot() {
         if (!Settings.canDrawOverlays(this)) { status.text = "thiếu quyền overlay"; return }
@@ -127,9 +120,13 @@ class MainActivity : AppCompatActivity() {
             startForegroundService(Intent(this, CaptureService::class.java)
                 .putExtra(CaptureService.EXTRA_CODE, res)
                 .putExtra(CaptureService.EXTRA_DATA, data))
+            BotController.setRunning(true)
             status.text = "đã start service"
         } else status.text = "bạn đã huỷ quyền quay màn hình"
     }
 
-    companion object { const val GAME = "com.firsttouchgames.dls7" }
+    companion object {
+        const val GAME = "com.firsttouchgames.dls7"
+        const val EXTRA_AUTO_START = "auto_start"
+    }
 }

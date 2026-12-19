@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:2:1-33:12
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:2:1-33:12
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:2:1-33:12
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:2:1-33:12
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:2:1-48:12
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:2:1-48:12
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:2:1-48:12
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:2:1-48:12
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\ADMIN\.gradle\caches\transforms-4\e97b8fec522e0237fe171c43b96f412b\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.appcompat:appcompat:1.7.0] C:\Users\ADMIN\.gradle\caches\transforms-4\36b3856ba9c7cbbdc36c1fd5fe2a4d44\transformed\appcompat-1.7.0\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.mlkit:text-recognition:16.0.0] C:\Users\ADMIN\.gradle\caches\transforms-4\bac1ba28a06bae808d4499bd28f831d3\transformed\text-recognition-16.0.0\AndroidManifest.xml:2:1-7:12
@@ -52,31 +52,35 @@ MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\ADMIN\.gradle\cache
 MERGED from [androidx.exifinterface:exifinterface:1.0.0] C:\Users\ADMIN\.gradle\caches\transforms-4\d30c9354129c4ef4755fbb7debdff010\transformed\exifinterface-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\ADMIN\.gradle\caches\transforms-4\7b44e10a71f486435f58302acf80e111\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
 	package
-		INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+		INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 	android:versionName
-		INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+		INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 	android:versionCode
-		INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+		INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 	xmlns:android
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:2:11-69
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:2:11-69
 uses-permission#android.permission.SYSTEM_ALERT_WINDOW
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:4:5-78
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:4:5-78
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:4:22-75
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:4:22-75
 uses-permission#android.permission.FOREGROUND_SERVICE
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:5:5-77
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:5:5-77
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:5:22-74
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:5:22-74
 uses-permission#android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:6:5-94
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:6:5-94
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:6:22-91
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:6:22-91
 uses-permission#android.permission.POST_NOTIFICATIONS
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:7:5-77
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:7:5-77
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:7:22-74
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:7:22-74
+uses-permission#android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:12:2-86
+	android:name
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:12:19-83
 application
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:9:5-32:19
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:15:5-47:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] C:\Users\ADMIN\.gradle\caches\transforms-4\b5cf833fd84a8676336d0716c3882cd4\transformed\play-services-mlkit-text-recognition-common-19.0.0\AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] C:\Users\ADMIN\.gradle\caches\transforms-4\b5cf833fd84a8676336d0716c3882cd4\transformed\play-services-mlkit-text-recognition-common-19.0.0\AndroidManifest.xml:8:5-16:19
 MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\ADMIN\.gradle\caches\transforms-4\f8d4b8485aaa5c7f55dd8b62e0d3d6f0\transformed\vision-common-17.3.0\AndroidManifest.xml:8:5-16:19
@@ -108,51 +112,65 @@ MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\ADMIN\.gradle\caches\transforms-4\7b44e10a71f486435f58302acf80e111\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\ADMIN\.gradle\caches\transforms-4\7b44e10a71f486435f58302acf80e111\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
 	android:extractNativeLibs
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:12:9-41
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:18:9-41
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.13.1] C:\Users\ADMIN\.gradle\caches\transforms-4\8e0a0bff2d388b6446750efdf4a5758f\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:14:9-35
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:20:9-35
 	android:label
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:13:9-41
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:19:9-41
 	android:allowBackup
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:11:9-36
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:17:9-36
 	android:theme
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:15:9-44
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:21:9-44
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:10:3-25
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:16:3-25
 activity#ai.venice.dlsbot.MainActivity
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:17:9-26:20
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:23:9-32:20
 	android:screenOrientation
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:20:13-50
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:26:13-50
 	android:exported
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:19:13-36
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:25:13-36
 	android:configChanges
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:21:13-74
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:27:13-74
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:18:13-41
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:24:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:22:13-25:29
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:28:13-31:29
 action#android.intent.action.MAIN
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:23:17-69
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:29:17-69
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:23:25-66
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:29:25-66
 category#android.intent.category.LAUNCHER
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:24:17-77
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:30:17-77
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:24:27-74
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:30:27-74
 service#ai.venice.dlsbot.CaptureService
-ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:28:9-31:63
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:34:9-37:63
 	android:exported
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:30:13-37
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:36:13-37
 	android:foregroundServiceType
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:31:13-60
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:37:13-60
 	android:name
-		ADDED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml:29:13-43
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:35:13-43
+service#ai.venice.dlsbot.FloatingBotService
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:39:3-46:13
+	android:exported
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:41:4-28
+	android:foregroundServiceType
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:42:4-46
+	android:name
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:40:4-38
+property#android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE
+ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:43:4-45:51
+	android:value
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:45:5-48
+	android:name
+		ADDED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml:44:5-64
 uses-sdk
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
-INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
+INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\ADMIN\.gradle\caches\transforms-4\e97b8fec522e0237fe171c43b96f412b\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\ADMIN\.gradle\caches\transforms-4\e97b8fec522e0237fe171c43b96f412b\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:5:5-44
 MERGED from [androidx.appcompat:appcompat:1.7.0] C:\Users\ADMIN\.gradle\caches\transforms-4\36b3856ba9c7cbbdc36c1fd5fe2a4d44\transformed\appcompat-1.7.0\AndroidManifest.xml:5:5-44
@@ -248,9 +266,9 @@ MERGED from [androidx.exifinterface:exifinterface:1.0.0] C:\Users\ADMIN\.gradle\
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\ADMIN\.gradle\caches\transforms-4\7b44e10a71f486435f58302acf80e111\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\ADMIN\.gradle\caches\transforms-4\7b44e10a71f486435f58302acf80e111\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
 	android:targetSdkVersion
-		INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+		INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
-		INJECTED from D:\dev\DLSBot\app\src\main\AndroidManifest.xml
+		INJECTED from D:\dev\TestBot\DLSBot\app\src\main\AndroidManifest.xml
 service#com.google.mlkit.common.internal.MlKitComponentDiscoveryService
 ADDED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.0.0] C:\Users\ADMIN\.gradle\caches\transforms-4\b5cf833fd84a8676336d0716c3882cd4\transformed\play-services-mlkit-text-recognition-common-19.0.0\AndroidManifest.xml:9:9-15:19
 MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\ADMIN\.gradle\caches\transforms-4\f8d4b8485aaa5c7f55dd8b62e0d3d6f0\transformed\vision-common-17.3.0\AndroidManifest.xml:9:9-15:19

@@ -1,2 +1,2 @@
-ninja: Entering directory `D:\dev\DLSBot\app\.cxx\Debug\233w2r6p\x86_64'
+ninja: Entering directory `D:\dev\TestBot\DLSBot\app\.cxx\Debug\233w2r6p\x86_64'
 ninja: no work to do.

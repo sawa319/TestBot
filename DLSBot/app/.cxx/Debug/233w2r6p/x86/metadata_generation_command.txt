@@ -1,4 +1,4 @@
-                        -HD:\dev\DLSBot\app\src\main\cpp
+                        -HD:\dev\TestBot\DLSBot\app\src\main\cpp
 -DCMAKE_SYSTEM_NAME=Android
 -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 -DCMAKE_SYSTEM_VERSION=26
@@ -10,10 +10,10 @@
 -DCMAKE_TOOLCHAIN_FILE=C:\Users\ADMIN\AppData\Local\Android\Sdk\ndk\26.1.10909125\build\cmake\android.toolchain.cmake
 -DCMAKE_MAKE_PROGRAM=C:\Users\ADMIN\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe
 -DCMAKE_CXX_FLAGS=-O2
--DCMAKE_LIBRARY_OUTPUT_DIRECTORY=D:\dev\DLSBot\app\build\intermediates\cxx\Debug\233w2r6p\obj\x86
--DCMAKE_RUNTIME_OUTPUT_DIRECTORY=D:\dev\DLSBot\app\build\intermediates\cxx\Debug\233w2r6p\obj\x86
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=D:\dev\TestBot\DLSBot\app\build\intermediates\cxx\Debug\233w2r6p\obj\x86
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=D:\dev\TestBot\DLSBot\app\build\intermediates\cxx\Debug\233w2r6p\obj\x86
 -DCMAKE_BUILD_TYPE=Debug
--BD:\dev\DLSBot\app\.cxx\Debug\233w2r6p\x86
+-BD:\dev\TestBot\DLSBot\app\.cxx\Debug\233w2r6p\x86
 -GNinja
 -DANDROID_STL=c++_static
                         Build command args: []

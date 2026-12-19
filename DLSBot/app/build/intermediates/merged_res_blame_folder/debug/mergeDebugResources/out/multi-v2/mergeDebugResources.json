@@ -2818,6 +2818,42 @@
                     }
                 },
                 {
+                    "source": "D:\\dev\\TestBot\\DLSBot\\app\\src\\main\\res\\values\\strings.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "17",
+                        "endColumns": "44",
+                        "endOffsets": "57"
+                    },
+                    "to": {
+                        "startLines": "308",
+                        "startColumns": "4",
+                        "startOffsets": "20168",
+                        "endColumns": "44",
+                        "endOffsets": "20208"
+                    }
+                },
+                {
+                    "source": "D:\\dev\\TestBot\\DLSBot\\app\\src\\main\\res\\values\\themes.xml",
+                    "from": {
+                        "startLines": "1",
+                        "startColumns": "4",
+                        "startOffsets": "17",
+                        "endLines": "3",
+                        "endColumns": "12",
+                        "endOffsets": "157"
+                    },
+                    "to": {
+                        "startLines": "1742",
+                        "startColumns": "4",
+                        "startOffsets": "116901",
+                        "endLines": "1744",
+                        "endColumns": "12",
+                        "endOffsets": "117039"
+                    }
+                },
+                {
                     "source": "C:\\Users\\ADMIN\\.gradle\\caches\\transforms-4\\e97b8fec522e0237fe171c43b96f412b\\transformed\\appcompat-resources-1.7.0\\res\\values\\values.xml",
                     "from": {
                         "startLines": "2,18,24,34,50",
@@ -2834,25 +2870,6 @@
                         "endLines": "1983,1989,1999,3010,3014",
                         "endColumns": "24,24,24,24,24",
                         "endOffsets": "130302,130480,130764,164269,164396"
-                    }
-                },
-                {
-                    "source": "D:\\dev\\DLSBot\\app\\src\\main\\res\\values\\themes.xml",
-                    "from": {
-                        "startLines": "1",
-                        "startColumns": "4",
-                        "startOffsets": "17",
-                        "endLines": "3",
-                        "endColumns": "12",
-                        "endOffsets": "157"
-                    },
-                    "to": {
-                        "startLines": "1742",
-                        "startColumns": "4",
-                        "startOffsets": "116901",
-                        "endLines": "1744",
-                        "endColumns": "12",
-                        "endOffsets": "117039"
                     }
                 },
                 {
@@ -2906,23 +2923,6 @@
                         "startOffsets": "16523,17610",
                         "endColumns": "41,59",
                         "endOffsets": "16560,17665"
-                    }
-                },
-                {
-                    "source": "D:\\dev\\DLSBot\\app\\src\\main\\res\\values\\strings.xml",
-                    "from": {
-                        "startLines": "1",
-                        "startColumns": "4",
-                        "startOffsets": "17",
-                        "endColumns": "44",
-                        "endOffsets": "57"
-                    },
-                    "to": {
-                        "startLines": "308",
-                        "startColumns": "4",
-                        "startOffsets": "20168",
-                        "endColumns": "44",
-                        "endOffsets": "20208"
                     }
                 },
                 {

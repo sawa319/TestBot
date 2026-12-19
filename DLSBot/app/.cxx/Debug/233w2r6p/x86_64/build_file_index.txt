@@ -1,1 +1,1 @@
-D:\dev\DLSBot\app\src\main\cpp\CMakeLists.txt
+D:\dev\TestBot\DLSBot\app\src\main\cpp\CMakeLists.txt

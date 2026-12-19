@@ -1,7 +1,7 @@
 [
 {
-  "directory": "D:/dev/DLSBot/app/.cxx/Debug/233w2r6p/x86",
-  "command": "C:\\Users\\ADMIN\\AppData\\Local\\Android\\Sdk\\ndk\\26.1.10909125\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=i686-none-linux-android26 --sysroot=C:/Users/ADMIN/AppData/Local/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dmtinject_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -o CMakeFiles\\mtinject.dir\\mtinject.c.o -c D:\\dev\\DLSBot\\app\\src\\main\\cpp\\mtinject.c",
-  "file": "D:\\dev\\DLSBot\\app\\src\\main\\cpp\\mtinject.c"
+  "directory": "D:/dev/TestBot/DLSBot/app/.cxx/Debug/233w2r6p/x86",
+  "command": "C:\\Users\\ADMIN\\AppData\\Local\\Android\\Sdk\\ndk\\26.1.10909125\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe --target=i686-none-linux-android26 --sysroot=C:/Users/ADMIN/AppData/Local/Android/Sdk/ndk/26.1.10909125/toolchains/llvm/prebuilt/windows-x86_64/sysroot -Dmtinject_EXPORTS -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security  -fno-limit-debug-info  -fPIC -o CMakeFiles\\mtinject.dir\\mtinject.c.o -c D:\\dev\\TestBot\\DLSBot\\app\\src\\main\\cpp\\mtinject.c",
+  "file": "D:\\dev\\TestBot\\DLSBot\\app\\src\\main\\cpp\\mtinject.c"
 }
 ]
