@@ -13,6 +13,37 @@ import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 
+// Thêm vào MainActivity (hoặc nơi bạn muốn bật biểu tượng nổi)
+
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
+import androidx.activity.result.contract.ActivityResultContracts
+
+private val overlayPermissionLauncher =
+    registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (Settings.canDrawOverlays(this)) startFloatingIcon()
+    }
+
+private fun showFloatingIcon() {
+    if (Settings.canDrawOverlays(this)) {
+        startFloatingIcon()
+    } else {
+        // Mở màn hình cấp quyền "Hiển thị trên các ứng dụng khác"
+        overlayPermissionLauncher.launch(
+            Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName"))
+        )
+    }
+}
+
+private fun startFloatingIcon() {
+    startForegroundService(Intent(this, FloatingBotService::class.java))
+}
+
+// Gọi showFloatingIcon() trong onCreate() hoặc khi bấm một nút.
+// Để tắt biểu tượng: stopService(Intent(this, FloatingBotService::class.java))
+
+
 class MainActivity : AppCompatActivity() {
 
     private val REQ_CAP = 1001
